@@ -1,0 +1,5 @@
+commit ae9ba60dfde2ea74e67c0fbd29d7a2c13c8c01cb
+Author: Samaneh <3915613+samaneh-kazemi@users.noreply.github.com>
+Date:   Tue Aug 5 11:46:20 2025 -0700
+
+    make XR Menu Panel positioning based on placementbox radius (#5084)
