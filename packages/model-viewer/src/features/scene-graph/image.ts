@@ -15,7 +15,7 @@
 
 import {Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry, Scene, Texture as ThreeTexture, WebGLRenderTarget} from 'three';
 
-import {blobCanvas} from '../../model-viewer-base.js';
+import {blobCanvas} from '../../utilities/canvas-helpers.js';
 import {Renderer} from '../../three-components/Renderer.js';
 
 import {Image as ImageInterface} from './api.js';

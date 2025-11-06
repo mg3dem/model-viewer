@@ -16,8 +16,10 @@
 import {property} from 'lit/decorators.js';
 import {ACESFilmicToneMapping, AgXToneMapping, CineonToneMapping, LinearToneMapping, NeutralToneMapping, NoToneMapping, ReinhardToneMapping, Texture} from 'three';
 
-import ModelViewerElementBase, {$needsRender, $progressTracker, $renderer, $scene, $shouldAttemptPreload} from '../model-viewer-base.js';
+import ModelViewerElementBase from '../model-viewer-base.js';
+import {$needsRender, $progressTracker, $renderer, $scene, $shouldAttemptPreload} from '../model-viewer-base-symbols.js';
 import {clamp, Constructor, deserializeUrl} from '../utilities.js';
+import {$currentBackground, $currentEnvironmentMap, $updateEnvironment} from './environment-symbols.js';
 
 export const BASE_OPACITY = 0.5;
 const DEFAULT_SHADOW_INTENSITY = 0.0;
@@ -27,9 +29,6 @@ const DEFAULT_EXPOSURE = 1.0;
 export type ToneMappingValue = 'auto'|'aces'|'agx'|'commerce'|'neutral'|
     'reinhard'|'cineon'|'linear'|'none';
 
-export const $currentEnvironmentMap = Symbol('currentEnvironmentMap');
-export const $currentBackground = Symbol('currentBackground');
-export const $updateEnvironment = Symbol('updateEnvironment');
 const $cancelEnvironmentUpdate = Symbol('cancelEnvironmentUpdate');
 
 export declare interface EnvironmentInterface {

@@ -17,8 +17,8 @@
 
 import {html} from 'lit';
 
-import {getMobileModelViewer} from '../mobile_view/reducer';
-import {getModelViewer} from '../model_viewer_preview/reducer';
+import {getMobileModelViewer} from '../mobile_view/mobile_view.js';
+import {getModelViewer} from '../model_viewer_preview/model_viewer.js';
 
 export function renderProgressBar(isEditor) {
   if (isEditor) {

@@ -17,7 +17,8 @@ import {expect} from 'chai';
 import {Texture} from 'three';
 
 import {BASE_OPACITY} from '../../features/environment.js';
-import ModelViewerElementBase, {$scene} from '../../model-viewer-base.js';
+import ModelViewerElementBase from '../../model-viewer-base.js';
+import {$scene} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {ModelScene} from '../../three-components/ModelScene.js';
 import {Renderer} from '../../three-components/Renderer.js';

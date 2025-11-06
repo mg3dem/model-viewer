@@ -16,7 +16,7 @@
 import {expect} from 'chai';
 import {Matrix4, Mesh, SphereGeometry, Vector3} from 'three';
 
-import {$scene} from '../../model-viewer-base.js';
+import {$scene} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {ModelScene} from '../../three-components/ModelScene.js';
 import {assetPath} from '../helpers.js';

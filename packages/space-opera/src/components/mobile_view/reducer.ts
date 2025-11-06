@@ -19,9 +19,7 @@ import {Action, ArConfigState, INITIAL_STATE, State} from '../../types.js';
 
 import {MobileState} from './types.js';
 
-export function getMobileModelViewer() {
-  return document.querySelector('mobile-view')?.modelViewer;
-}
+
 
 const SET_AR = 'SET_AR';
 export function dispatchAr(isAr: boolean) {

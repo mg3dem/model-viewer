@@ -17,7 +17,8 @@ import {expect} from 'chai';
 import {Vector2} from 'three';
 
 import {$controls} from '../../features/controls.js';
-import {$intersectionObserver, $isElementInViewport, $onResize, $renderer, $scene, $updateSize, Camera, RendererInterface} from '../../model-viewer-base.js';
+import {Camera, RendererInterface} from '../../model-viewer-base.js';
+import {$intersectionObserver, $isElementInViewport, $onResize, $renderer, $scene, $updateSize} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {ModelScene} from '../../three-components/ModelScene.js';
 import {Renderer} from '../../three-components/Renderer.js';

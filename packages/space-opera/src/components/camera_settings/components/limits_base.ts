@@ -26,7 +26,7 @@ import {state, query} from 'lit/decorators.js';
 
 import {Limits} from '../../config/types.js';
 import {ConnectedLitElement} from '../../connected_lit_element/connected_lit_element.js';
-import {getModelViewer} from '../../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../../model_viewer_preview/model_viewer.js';
 import {SliderWithInputElement} from '../../shared/slider_with_input/slider_with_input.js';
 
 import {styles} from './limits_base.css.js';

@@ -18,13 +18,14 @@ import {property} from 'lit/decorators.js';
 import {Camera as ThreeCamera, Event as ThreeEvent, Vector2, Vector3, WebGLRenderer} from 'three';
 
 import {HAS_INTERSECTION_OBSERVER, HAS_RESIZE_OBSERVER} from './constants.js';
-import {$updateEnvironment} from './features/environment.js';
+import {$updateEnvironment} from './features/environment-symbols.js';
 import {makeTemplate} from './template.js';
 import {$evictionPolicy, CachingGLTFLoader} from './three-components/CachingGLTFLoader.js';
 import {ModelScene} from './three-components/ModelScene.js';
 import {ContextLostEvent, Renderer} from './three-components/Renderer.js';
 import {clamp, debounce} from './utilities.js';
 import {ProgressTracker} from './utilities/progress-tracker.js';
+import {$updateSize, $intersectionObserver, $isElementInViewport, $announceModelVisibility, $ariaLabel, $altDefaulted, $statusElement, $updateStatus, $loadedTime, $updateSource, $markLoaded, $container, $userInputElement, $canvas, $scene, $needsRender, $tick, $onModelLoad, $onResize, $renderer, $progressTracker, $getLoaded, $getModelIsVisible, $shouldAttemptPreload} from './model-viewer-base-symbols.js';
 
 const CLEAR_MODEL_TIMEOUT_MS = 10;
 const FALLBACK_SIZE_UPDATE_THRESHOLD_MS = 50;
@@ -32,7 +33,7 @@ const ANNOUNCE_MODEL_VISIBILITY_DEBOUNCE_THRESHOLD = 0;
 const UNSIZED_MEDIA_WIDTH = 300;
 const UNSIZED_MEDIA_HEIGHT = 150;
 
-export const blobCanvas = document.createElement('canvas');
+import {blobCanvas} from './utilities/canvas-helpers.js';
 
 const $fallbackResizeHandler = Symbol('fallbackResizeHandler');
 const $defaultAriaLabel = Symbol('defaultAriaLabel');
@@ -44,31 +45,6 @@ const $loaded = Symbol('loaded');
 const $status = Symbol('status');
 const $onFocus = Symbol('onFocus');
 const $onBlur = Symbol('onBlur');
-
-export const $updateSize = Symbol('updateSize');
-export const $intersectionObserver = Symbol('intersectionObserver');
-export const $isElementInViewport = Symbol('isElementInViewport');
-export const $announceModelVisibility = Symbol('announceModelVisibility');
-export const $ariaLabel = Symbol('ariaLabel');
-export const $altDefaulted = Symbol('altDefaulted');
-export const $statusElement = Symbol('statusElement');
-export const $updateStatus = Symbol('updateStatus');
-export const $loadedTime = Symbol('loadedTime');
-export const $updateSource = Symbol('updateSource');
-export const $markLoaded = Symbol('markLoaded');
-export const $container = Symbol('container');
-export const $userInputElement = Symbol('input');
-export const $canvas = Symbol('canvas');
-export const $scene = Symbol('scene');
-export const $needsRender = Symbol('needsRender');
-export const $tick = Symbol('tick');
-export const $onModelLoad = Symbol('onModelLoad');
-export const $onResize = Symbol('onResize');
-export const $renderer = Symbol('renderer');
-export const $progressTracker = Symbol('progressTracker');
-export const $getLoaded = Symbol('getLoaded');
-export const $getModelIsVisible = Symbol('getModelIsVisible');
-export const $shouldAttemptPreload = Symbol('shouldAttemptPreload');
 
 export interface Vector3D {
   x: number

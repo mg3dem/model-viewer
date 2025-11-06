@@ -17,7 +17,8 @@ import {property} from 'lit/decorators.js';
 import {CanvasTexture, RepeatWrapping, SRGBColorSpace, Texture, VideoTexture} from 'three';
 import {GLTFExporter, GLTFExporterOptions} from 'three/examples/jsm/exporters/GLTFExporter.js';
 
-import ModelViewerElementBase, {$needsRender, $onModelLoad, $progressTracker, $renderer, $scene} from '../model-viewer-base.js';
+import ModelViewerElementBase from '../model-viewer-base.js';
+import {$needsRender, $onModelLoad, $progressTracker, $renderer, $scene} from '../model-viewer-base-symbols.js';
 import {GLTF} from '../three-components/gltf-instance/gltf-defaulted.js';
 import {ModelViewerGLTFInstance} from '../three-components/gltf-instance/ModelViewerGLTFInstance.js';
 import GLTFExporterMaterialsVariantsExtension from '../three-components/gltf-instance/VariantMaterialExporterPlugin.js';
@@ -30,9 +31,7 @@ import {Texture as ModelViewerTexture} from './scene-graph/texture.js';
 
 
 
-export const $currentGLTF = Symbol('currentGLTF');
-export const $originalGltfJson = Symbol('originalGltfJson');
-export const $model = Symbol('model');
+import {$currentGLTF, $model, $originalGltfJson} from './scene-graph-symbols.js';
 const $getOnUpdateMethod = Symbol('getOnUpdateMethod');
 const $buildTexture = Symbol('buildTexture');
 

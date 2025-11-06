@@ -15,9 +15,10 @@
 
 import {Event, EventDispatcher, NeutralToneMapping, Vector2, WebGLRenderer} from 'three';
 
-import {$updateEnvironment} from '../features/environment.js';
+import {$updateEnvironment} from '../features/environment-symbols.js';
 import {ModelViewerGlobalConfig} from '../features/loading.js';
-import ModelViewerElementBase, {$canvas, $tick, $updateSize} from '../model-viewer-base.js';
+import ModelViewerElementBase from '../model-viewer-base.js';
+import {$canvas, $tick, $updateSize} from '../model-viewer-base-symbols.js';
 import {clamp, isDebugMode} from '../utilities.js';
 
 import {ARRenderer} from './ARRenderer.js';

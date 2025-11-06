@@ -17,9 +17,10 @@ import {AnimationAction, AnimationActionLoopStyles, AnimationClip, AnimationMixe
 import {CSS2DRenderer} from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import {reduceVertices} from 'three/examples/jsm/utils/SceneUtils.js';
 
-import {$currentGLTF, $model, $originalGltfJson} from '../features/scene-graph.js';
+import {$currentGLTF, $model, $originalGltfJson} from '../features/scene-graph-symbols.js';
 import {$nodeFromIndex, $nodeFromPoint} from '../features/scene-graph/model.js';
-import ModelViewerElementBase, {$renderer, $scene, EffectComposerInterface, RendererInterface} from '../model-viewer-base.js';
+import ModelViewerElementBase, {EffectComposerInterface, RendererInterface} from '../model-viewer-base.js';
+import {$renderer, $scene} from '../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../model-viewer.js';
 import {normalizeUnit} from '../styles/conversions.js';
 import {NumberNode, parseExpressions} from '../styles/parsers.js';
@@ -82,6 +83,7 @@ export class ModelScene extends Scene {
   public externalRenderer: RendererInterface|null = null;
   public appendedAnimations: Array<string> = [];
   public markedAnimations: Array<MarkedAnimation> = [];
+  public externalAnimations: Set<string> = new Set();
 
   // These default camera values are never used, as they are reset once the
   // model is loaded and framing is computed.
@@ -318,6 +320,17 @@ export class ModelScene extends Scene {
 
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this);
+
+    if (this.externalAnimations.size > 0) {
+      this.animations = this.animations.filter(
+          (clip) => !this.externalAnimations.has(clip.name));
+      this.animationNames = this.animationNames.filter(
+          (name) => !this.externalAnimations.has(name));
+      for (const name of this.externalAnimations) {
+        this.animationsByName.delete(name);
+      }
+      this.externalAnimations.clear();
+    }
   }
 
   dispose() {
@@ -1035,6 +1048,22 @@ export class ModelScene extends Scene {
   subscribeMixerEvent(
       event: keyof AnimationMixerEventMap, callback: (...args: any[]) => void) {
     this.mixer.addEventListener(event, callback);
+  }
+
+  mergeAnimations(clips: AnimationClip[]) {
+    this.animations.push(...clips);
+
+    for (const clip of clips) {
+      // Avoid name collisions
+      if (this.animationsByName.has(clip.name)) {
+        console.warn(
+            `An animation named ${clip.name} already exists. The new animation will be ignored.`);
+        continue;
+      }
+      this.animationsByName.set(clip.name, clip);
+      this.animationNames.push(clip.name);
+      this.externalAnimations.add(clip.name);
+    }
   }
 
   /**

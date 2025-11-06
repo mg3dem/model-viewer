@@ -14,7 +14,7 @@
 
 import {Euler, Event as ThreeEvent, EventDispatcher, Matrix3, PerspectiveCamera, Spherical, Vector2, Vector3} from 'three';
 
-import {$panElement, TouchAction} from '../features/controls.js';
+import {$panElement, TouchAction} from '../features/controls-base.js';
 import {clamp} from '../utilities.js';
 
 import {Damper, SETTLING_TIME} from './Damper.js';

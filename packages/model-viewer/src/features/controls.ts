@@ -17,7 +17,8 @@ import {property} from 'lit/decorators.js';
 import {Event, PerspectiveCamera, Spherical, Vector3} from 'three';
 
 import {style} from '../decorators.js';
-import ModelViewerElementBase, {$ariaLabel, $container, $getModelIsVisible, $loadedTime, $needsRender, $onModelLoad, $onResize, $renderer, $scene, $tick, $updateStatus, $userInputElement, toVector3D, Vector3D} from '../model-viewer-base.js';
+import ModelViewerElementBase from '../model-viewer-base.js';
+import {$ariaLabel, $container, $getModelIsVisible, $loadedTime, $needsRender, $onModelLoad, $onResize, $renderer, $scene, $tick, $updateStatus, $userInputElement} from '../model-viewer-base-symbols.js';
 import {degreesToRadians, normalizeUnit} from '../styles/conversions.js';
 import {EvaluatedStyle, Intrinsics, SphericalIntrinsics, StyleEvaluator, Vector3Intrinsics} from '../styles/evaluators.js';
 import {IdentNode, NumberNode, numberNode, parseExpressions} from '../styles/parsers.js';
@@ -25,8 +26,9 @@ import {DECAY_MILLISECONDS} from '../three-components/Damper.js';
 import {ChangeSource, PointerChangeEvent, SmoothControls} from '../three-components/SmoothControls.js';
 import {Constructor} from '../utilities.js';
 import {Path, timeline, TimingFunction} from '../utilities/animation.js';
+import {Vector3D, toVector3D} from '../types.js';
 
-
+import {$panElement, TouchAction} from './controls-base.js';
 
 // NOTE(cdata): The following "animation" timing functions are deliberately
 // being used in favor of CSS animations. In Safari 12.1 and 13, CSS animations
@@ -107,7 +109,6 @@ export interface A11yTranslationsInterface {
 
 export type InteractionPromptStrategy = 'auto'|'none';
 export type InteractionPromptStyle = 'basic'|'wiggle';
-export type TouchAction = 'pan-y'|'pan-x'|'none';
 
 export const InteractionPromptStrategy:
     {[index: string]: InteractionPromptStrategy} = {
@@ -120,12 +121,6 @@ export const InteractionPromptStyle:
       BASIC: 'basic',
       WIGGLE: 'wiggle'
     };
-
-export const TouchAction: {[index: string]: TouchAction} = {
-  PAN_Y: 'pan-y',
-  PAN_X: 'pan-x',
-  NONE: 'none'
-};
 
 export const fieldOfViewIntrinsics = () => {
   return {
@@ -211,7 +206,6 @@ const QUARTER_PI = HALF_PI / 2.0;
 const TAU = 2.0 * Math.PI;
 
 export const $controls = Symbol('controls');
-export const $panElement = Symbol('panElement');
 export const $promptElement = Symbol('promptElement');
 export const $promptAnimatedContainer = Symbol('promptAnimatedContainer');
 export const $fingerAnimatedContainers = Symbol('fingerAnimatedContainers');
@@ -364,7 +358,7 @@ export const ControlsMixin = <T extends Constructor<ModelViewerElementBase>>(
     panSensitivity: number = 1;
 
     @property({type: String, attribute: 'touch-action'})
-    touchAction: TouchAction = TouchAction.NONE;
+    touchAction: TouchAction = 'none';
 
     @property({type: Boolean, attribute: 'disable-zoom'})
     disableZoom: boolean = false;

@@ -17,7 +17,7 @@ import {Box3, BufferGeometry, Camera, Event as ThreeEvent, EventDispatcher, Line
 import {XREstimatedLight} from 'three/examples/jsm/webxr/XREstimatedLight.js';
 
 import {CameraChangeDetails, ControlsInterface} from '../features/controls.js';
-import {$currentBackground, $currentEnvironmentMap} from '../features/environment.js';
+import {$currentBackground, $currentEnvironmentMap} from '../features/environment-symbols.js';
 import ModelViewerElementBase from '../model-viewer-base.js';
 import {assertIsArCandidate} from '../utilities.js';
 

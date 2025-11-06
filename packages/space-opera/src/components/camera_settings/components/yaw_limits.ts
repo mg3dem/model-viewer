@@ -20,7 +20,7 @@ import {customElement, state} from 'lit/decorators.js';
 import {reduxStore} from '../../../space_opera_base.js';
 import {State} from '../../../types.js';
 import {dispatchYawLimits} from '../../config/reducer.js';
-import {getModelViewer} from '../../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../../model_viewer_preview/model_viewer.js';
 import {radToDeg} from '../../utils/reducer_utils.js';
 import {getIsDirtyCamera} from '../reducer.js';
 
