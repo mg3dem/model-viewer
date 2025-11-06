@@ -20,7 +20,7 @@ import {Mesh} from 'three/src/objects/Mesh.js';
 import {$lazyLoadGLTFInfo} from '../../../features/scene-graph/material.js';
 import {$availableVariants, $materials, $primitivesList, $switchVariant, Model} from '../../../features/scene-graph/model.js';
 import {$correlatedObjects} from '../../../features/scene-graph/three-dom-element.js';
-import {$scene} from '../../../model-viewer-base.js';
+import {$scene} from '../../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../../model-viewer.js';
 import {CorrelatedSceneGraph} from '../../../three-components/gltf-instance/correlated-scene-graph.js';
 import {waitForEvent} from '../../../utilities.js';

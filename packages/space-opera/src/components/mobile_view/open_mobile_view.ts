@@ -24,7 +24,8 @@ import {timePasses} from '../../test/utils/test_utils.js';
 import {ArConfigState, ModelViewerSnippetState, State} from '../../types.js';
 import {getConfig} from '../config/reducer.js';
 import {ConnectedLitElement} from '../connected_lit_element/connected_lit_element.js';
-import {dispatchModelDirty, getGltfUrl, getModel, getModelViewer} from '../model_viewer_preview/reducer.js';
+import {dispatchModelDirty, getGltfUrl, getModel} from '../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../model_viewer_preview/model_viewer.js';
 import {getModelViewerSnippet} from '../model_viewer_snippet/reducer.js';
 import {createPoster} from '../utils/render_model_viewer.js';
 

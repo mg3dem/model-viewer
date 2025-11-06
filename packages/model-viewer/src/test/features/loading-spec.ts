@@ -16,7 +16,7 @@
 import {expect} from 'chai';
 
 import {$defaultPosterElement, $posterContainerElement} from '../../features/loading.js';
-import {$scene, $userInputElement} from '../../model-viewer-base.js';
+import {$scene, $userInputElement} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {CachingGLTFLoader} from '../../three-components/CachingGLTFLoader.js';
 import {timePasses, waitForEvent} from '../../utilities.js';

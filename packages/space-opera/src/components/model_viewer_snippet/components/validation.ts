@@ -24,7 +24,8 @@ import {customElement, property, query, state} from 'lit/decorators.js';
 import {validationStyles} from '../../../styles.css.js';
 import {State} from '../../../types.js';
 import {ConnectedLitElement} from '../../connected_lit_element/connected_lit_element';
-import {dispatchGltfUrl, getModel, getModelViewer} from '../../model_viewer_preview/reducer.js';
+import {dispatchGltfUrl, getModel} from '../../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../../model_viewer_preview/model_viewer.js';
 
 import {resolveExternalResource, validateGltf} from './validation_utils.js';
 

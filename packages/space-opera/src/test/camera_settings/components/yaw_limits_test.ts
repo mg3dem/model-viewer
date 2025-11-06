@@ -22,7 +22,7 @@ import {expect} from 'chai';
 import {YawLimits} from '../../../components/camera_settings/components/yaw_limits.js';
 import {getConfig} from '../../../components/config/reducer.js';
 import {ModelViewerPreview} from '../../../components/model_viewer_preview/model_viewer_preview.js';
-import {getModelViewer} from '../../../components/model_viewer_preview/reducer.js';
+import {getModelViewer} from '../../../components/model_viewer_preview/model_viewer.js';
 import {dispatchReset} from '../../../reducers.js';
 import {reduxStore} from '../../../space_opera_base.js';
 import {rafPasses} from '../../utils/test_utils.js';

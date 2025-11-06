@@ -29,7 +29,7 @@ import {arButtonCSS, arPromptCSS, modelViewerStyles, progressBarCSS} from '../..
 import {getConfig} from '../../config/reducer.js';
 import {ConnectedLitElement} from '../../connected_lit_element/connected_lit_element.js';
 import {getHotspots} from '../../hotspot_panel/reducer.js';
-import {getModelViewer} from '../../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../../model_viewer_preview/model_viewer.js';
 import {getRelativeFilePaths} from '../../relative_file_paths/reducer.js';
 import {safeDownloadCallback} from '../../utils/create_object_url.js';
 import {styles as hotspotStyles} from '../../utils/hotspot/hotspot.css.js';

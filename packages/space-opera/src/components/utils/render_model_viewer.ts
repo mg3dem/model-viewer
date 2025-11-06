@@ -24,7 +24,7 @@ import {reduxStore} from '../../space_opera_base';
 import {rafPasses} from '../../test/utils/test_utils';
 import {ArConfigState, ModelViewerConfig} from '../../types';
 import {getConfig, getOrbitString} from '../config/reducer';
-import {getModelViewer} from '../model_viewer_preview/reducer';
+import {getModelViewer} from '../model_viewer_preview/model_viewer.js';
 import {getPosterConfig} from '../model_viewer_snippet/reducer';
 import {spread} from '../utils/spread_directive';
 

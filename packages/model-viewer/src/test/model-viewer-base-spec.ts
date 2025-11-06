@@ -15,7 +15,7 @@
 
 import {expect} from 'chai';
 
-import {$renderer, $scene, $userInputElement} from '../model-viewer-base.js';
+import {$renderer, $scene, $userInputElement} from '../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../model-viewer.js';
 import {Renderer} from '../three-components/Renderer.js';
 import {timePasses, waitForEvent} from '../utilities.js';

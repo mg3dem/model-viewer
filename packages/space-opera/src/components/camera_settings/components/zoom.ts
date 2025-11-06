@@ -22,7 +22,7 @@ import {reduxStore} from '../../../space_opera_base.js';
 import {zoomStyles} from '../../../styles.css.js';
 import {dispatchSetMinZoom} from '../../config/reducer.js';
 import {ConnectedLitElement} from '../../connected_lit_element/connected_lit_element.js';
-import {getModelViewer} from '../../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../../model_viewer_preview/model_viewer.js';
 
 /** The Camera Settings panel. */
 @customElement('me-camera-zoom-limits')

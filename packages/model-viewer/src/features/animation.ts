@@ -16,7 +16,9 @@
 import {property} from 'lit/decorators.js';
 import {LoopOnce, LoopPingPong, LoopRepeat} from 'three';
 
-import ModelViewerElementBase, {$getModelIsVisible, $needsRender, $onModelLoad, $renderer, $scene, $tick} from '../model-viewer-base.js';
+import ModelViewerElementBase from '../model-viewer-base.js';
+import {$getModelIsVisible, $needsRender, $onModelLoad, $renderer, $scene, $tick} from '../model-viewer-base-symbols.js';
+import {AnimationLoader} from '../three-components/AnimationLoader.js';
 import {Constructor} from '../utilities.js';
 
 const MILLISECONDS_PER_SECOND = 1000.0
@@ -24,6 +26,8 @@ const MILLISECONDS_PER_SECOND = 1000.0
 const $changeAnimation = Symbol('changeAnimation');
 const $appendAnimation = Symbol('appendAnimation');
 const $detachAnimation = Symbol('detachAnimation');
+const $loadExternalAnimations = Symbol('loadExternalAnimations');
+const $animationLoader = Symbol('animationLoader');
 const $paused = Symbol('paused');
 
 interface PlayAnimationOptions {
@@ -63,6 +67,7 @@ const DEFAULT_DETACH_OPTIONS: DetachAnimationOptions = {
 export declare interface AnimationInterface {
   autoplay: boolean;
   animationName: string|void;
+  animationSrc: string|null;
   animationCrossfadeDuration: number;
   readonly availableAnimations: Array<string>;
   readonly paused: boolean;
@@ -83,10 +88,15 @@ export const AnimationMixin = <T extends Constructor<ModelViewerElementBase>>(
     @property({type: Boolean}) autoplay: boolean = false;
     @property({type: String, attribute: 'animation-name'})
     animationName: string|undefined = undefined;
+
+    @property({type: String, attribute: 'animation-src'})
+    animationSrc: string|null = null;
+
     @property({type: Number, attribute: 'animation-crossfade-duration'})
     animationCrossfadeDuration: number = 300;
 
     protected[$paused]: boolean = true;
+    private[$animationLoader] = new AnimationLoader();
 
     constructor(...args: any[]) {
       super(args);
@@ -207,6 +217,10 @@ export const AnimationMixin = <T extends Constructor<ModelViewerElementBase>>(
 
       this[$paused] = true;
 
+      if (this.animationSrc) {
+        this[$loadExternalAnimations]();
+      }
+
       if (this.animationName != null) {
         this[$changeAnimation]();
       }
@@ -238,6 +252,10 @@ export const AnimationMixin = <T extends Constructor<ModelViewerElementBase>>(
 
       if (changedProperties.has('animationName')) {
         this[$changeAnimation]();
+      }
+
+      if (changedProperties.has('animationSrc')) {
+        this[$loadExternalAnimations]();
       }
     }
 
@@ -301,6 +319,23 @@ export const AnimationMixin = <T extends Constructor<ModelViewerElementBase>>(
       if (this[$paused]) {
         this[$scene].updateAnimation(0);
         this[$needsRender]();
+      }
+    }
+
+    async [$loadExternalAnimations]() {
+      if (this.animationSrc == null) {
+        return;
+      }
+      try {
+        const animations = await this[$animationLoader].load(this.animationSrc, this.withCredentials);
+        this[$scene].mergeAnimations(animations);
+        this.requestUpdate('availableAnimations');
+        if (this.autoplay && this.paused) {
+          this.play();
+        }
+      } catch (error) {
+        console.error(`Failed to load animations from ${this.animationSrc}`);
+        console.error(error);
       }
     }
   }

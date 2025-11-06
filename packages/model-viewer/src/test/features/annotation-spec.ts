@@ -16,7 +16,8 @@
 import {expect} from 'chai';
 import {Vector3} from 'three';
 
-import {$needsRender, $scene, toVector3D, Vector2D, Vector3D} from '../../model-viewer-base.js';
+import {toVector3D, Vector2D, Vector3D} from '../../types.js';
+import {$needsRender, $scene} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {Hotspot} from '../../three-components/Hotspot.js';
 import {ModelScene} from '../../three-components/ModelScene.js';

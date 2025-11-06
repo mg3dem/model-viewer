@@ -16,9 +16,11 @@
 
 import {Matrix4, Vector3} from 'three';
 
-import ModelViewerElementBase, {$needsRender, $onModelLoad, $scene, $tick, toVector2D, toVector3D, Vector2D, Vector3D} from '../model-viewer-base.js';
+import ModelViewerElementBase from '../model-viewer-base.js';
+import {$needsRender, $onModelLoad, $scene, $tick} from '../model-viewer-base-symbols.js';
 import {Hotspot, HotspotConfiguration} from '../three-components/Hotspot.js';
 import {Constructor} from '../utilities.js';
+import {toVector2D, toVector3D, Vector2D, Vector3D} from '../types.js';
 
 const $hotspotMap = Symbol('hotspotMap');
 const $mutationCallback = Symbol('mutationCallback');

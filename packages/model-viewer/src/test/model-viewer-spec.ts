@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 
-import {$renderer} from '../model-viewer-base.js';
+import {$renderer} from '../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../model-viewer.js';
 import {Constructor, waitForEvent} from '../utilities.js';
 

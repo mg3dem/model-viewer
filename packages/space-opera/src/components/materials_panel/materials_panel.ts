@@ -45,7 +45,8 @@ import * as color from 'ts-closure-library/lib/color/color';  // from //third_pa
 import {reduxStore} from '../../space_opera_base.js';
 import {State} from '../../types.js';
 import {ConnectedLitElement} from '../connected_lit_element/connected_lit_element.js';
-import {dispatchModelDirty, getModel, getModelViewer, getTextureId, pushThumbnail} from '../model_viewer_preview/reducer.js';
+import {dispatchModelDirty, getModel, getTextureId, pushThumbnail} from '../model_viewer_preview/reducer.js';
+import {getModelViewer} from '../model_viewer_preview/model_viewer.js';
 import {Thumbnail} from '../model_viewer_preview/types.js';
 import {CheckboxElement} from '../shared/checkbox/checkbox.js';
 import {ColorPicker} from '../shared/color_picker/color_picker.js';

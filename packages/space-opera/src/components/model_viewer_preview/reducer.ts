@@ -21,24 +21,11 @@ import {Image} from '@google/model-viewer/lib/three-components/gltf-instance/glt
 import {Action, BestPracticesState, INITIAL_STATE, State} from '../../types.js';
 import {renderARButton, renderARPrompt, renderProgressBar} from '../best_practices/render_best_practices.js';
 import {HotspotConfig} from '../hotspot_panel/types.js';
-import {ModelState, Thumbnail} from '../model_viewer_preview/types.js';
+import {getModelViewer} from './model_viewer.js';
+import {ModelState, Thumbnail} from './types.js';
 import {renderHotspots} from '../utils/hotspot/render_hotspots.js';
 
-
-
 const THUMBNAIL_SIZE = 256;
-
-export function getModelViewer() {
-  return document.querySelector('model-viewer-preview')!.modelViewer;
-}
-
-export async function getUpdatedModelViewer() {
-  const preview = document.querySelector('model-viewer-preview')!;
-  const viewer = preview.modelViewer;
-  await preview.updateComplete;
-  await viewer.updateComplete;
-  return viewer;
-}
 
 export function renderCommonChildElements(
     hotspots: HotspotConfig[],

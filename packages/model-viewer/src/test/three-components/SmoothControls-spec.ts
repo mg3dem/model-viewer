@@ -17,7 +17,7 @@ import {expect} from 'chai';
 import {PerspectiveCamera, Vector3} from 'three';
 
 import {$controls} from '../../features/controls.js';
-import {$userInputElement} from '../../model-viewer-base.js';
+import {$userInputElement} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {SmoothControls} from '../../three-components/SmoothControls.js';
 import {waitForEvent} from '../../utilities.js';

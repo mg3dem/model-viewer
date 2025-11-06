@@ -16,10 +16,10 @@
 import {expect} from 'chai';
 import {Mesh, MeshStandardMaterial} from 'three';
 
-import {$currentGLTF} from '../../features/scene-graph.js';
+import {$currentGLTF} from '../../features/scene-graph-symbols.js';
 import {$primitivesList} from '../../features/scene-graph/model.js';
 import {PrimitiveNode} from '../../features/scene-graph/nodes/primitive-node.js';
-import {$scene} from '../../model-viewer-base.js';
+import {$scene} from '../../model-viewer-base-symbols.js';
 import {ModelViewerElement} from '../../model-viewer.js';
 import {ModelViewerGLTFInstance} from '../../three-components/gltf-instance/ModelViewerGLTFInstance.js';
 import {ModelScene} from '../../three-components/ModelScene.js';
