@@ -65,6 +65,7 @@ export const DEFAULT_MIN_FOV_DEG = 12;
 
 export const DEFAULT_CAMERA_ORBIT = '0deg 75deg 105%';
 const DEFAULT_CAMERA_TARGET = 'auto auto auto';
+const DEFAULT_ZOOM_TARGET = 'auto auto auto';
 const DEFAULT_FIELD_OF_VIEW = 'auto';
 
 const MINIMUM_RADIUS_RATIO = 2.2;
@@ -234,16 +235,23 @@ const $maintainThetaPhi = Symbol('maintainThetaPhi');
 const $syncCameraOrbit = Symbol('syncCameraOrbit');
 const $syncFieldOfView = Symbol('syncFieldOfView');
 const $syncCameraTarget = Symbol('syncCameraTarget');
+const $syncZoomTarget = Symbol('syncZoomTarget');
 
 const $syncMinCameraOrbit = Symbol('syncMinCameraOrbit');
 const $syncMaxCameraOrbit = Symbol('syncMaxCameraOrbit');
 const $syncMinFieldOfView = Symbol('syncMinFieldOfView');
 const $syncMaxFieldOfView = Symbol('syncMaxFieldOfView');
 
+const $initialTarget = Symbol('initialTarget');
+const $zoomTargetValue = Symbol('zoomTargetValue');
+const $initialRadius = Symbol('initialRadius');
+const $updateDynamicTarget = Symbol('updateDynamicTarget');
+
 export declare interface ControlsInterface {
   cameraControls: boolean;
   cameraOrbit: string;
   cameraTarget: string;
+  zoomTarget: string;
   fieldOfView: string;
   minCameraOrbit: string;
   maxCameraOrbit: string;
@@ -297,6 +305,15 @@ export const ControlsMixin = <T extends Constructor<ModelViewerElementBase>>(
     @property(
         {type: String, attribute: 'camera-target', hasChanged: () => true})
     cameraTarget: string = DEFAULT_CAMERA_TARGET;
+
+    @style({
+      intrinsics: cameraTargetIntrinsics,
+      observeEffects: true,
+      updateHandler: $syncZoomTarget
+    })
+    @property(
+        {type: String, attribute: 'zoom-target', hasChanged: () => true})
+    zoomTarget: string = DEFAULT_ZOOM_TARGET;
 
     @style({
       intrinsics: fieldOfViewIntrinsics,
@@ -400,6 +417,9 @@ export const ControlsMixin = <T extends Constructor<ModelViewerElementBase>>(
     protected[$initialized] = false;
     protected[$maintainThetaPhi] = false;
     protected[$a11y] = {} as A11yTranslationsInterface;
+    protected[$initialTarget] = new Vector3();
+    protected[$zoomTargetValue] = new Vector3();
+    protected[$initialRadius] = 0;
 
     get inputSensitivity(): number {
       return this[$controls].inputSensitivity;
@@ -746,12 +766,80 @@ export const ControlsMixin = <T extends Constructor<ModelViewerElementBase>>(
 
     [$syncCameraTarget](style: EvaluatedStyle<Vector3Intrinsics>) {
       const [x, y, z] = style;
+      // Store initial target for zoom interpolation
+      this[$initialTarget].set(x, y, z);
+      console.log('Camera target set to:', x, y, z);
       if (!this[$renderer].arRenderer.isPresenting) {
         this[$scene].setTarget(x, y, z);
       }
       this[$controls].changeSource = ChangeSource.NONE;
       this[$renderer].arRenderer.updateTarget();
       this[$cancelPrompts]();
+    }
+
+    [$syncZoomTarget](style: EvaluatedStyle<Vector3Intrinsics>) {
+      const [x, y, z] = style;
+      // Store zoom target for interpolation
+      this[$zoomTargetValue].set(x, y, z);
+      console.log('Zoom target set to:', x, y, z);
+      console.log('Initial target:', this[$initialTarget].x, this[$initialTarget].y, this[$initialTarget].z);
+    }
+
+    [$updateDynamicTarget]() {
+      // Only update if zoom-target is different from camera-target
+      if (this.zoomTarget === DEFAULT_ZOOM_TARGET ||
+          this.zoomTarget === this.cameraTarget) {
+        console.log('Early return: zoomTarget =', this.zoomTarget, 'cameraTarget =', this.cameraTarget);
+        return;
+      }
+
+      const orbit = this.getCameraOrbit();
+      const currentRadius = orbit.radius;
+
+      // Initialize on FIRST USER ZOOM (when radius changes from initial value)
+      // Store the radius BEFORE user starts zooming
+      if (this[$initialRadius] === 0 && currentRadius > 2) {
+        // Only initialize when radius is reasonable (>2) to avoid temp values
+        this[$initialRadius] = currentRadius;
+        console.log('Initial radius set to:', this[$initialRadius]);
+        // Also capture the initial target at this moment
+        this[$initialTarget].copy(this[$scene].getTarget());
+        console.log('Initial target captured:', this[$initialTarget].x, this[$initialTarget].y, this[$initialTarget].z);
+      }
+
+      // Skip if we haven't initialized properly yet
+      if (this[$initialRadius] === 0) {
+        return;
+      }
+
+      const minRadius = this[$controls].options.minimumRadius || 0;
+
+      // Calculate zoom progress (0 = far/initial, 1 = fully zoomed in)
+      const radiusRange = this[$initialRadius] - minRadius;
+      const zoomProgress = radiusRange > 0
+        ? Math.max(0, Math.min(1, (this[$initialRadius] - currentRadius) / radiusRange))
+        : 0;
+
+      console.log('Zoom progress:', zoomProgress.toFixed(3), 'Radius:', currentRadius.toFixed(3), 'Initial:', this[$initialRadius].toFixed(3));
+
+      // Only interpolate when actually zooming (progress > 0)
+      // This prevents fighting with the initial camera-target
+      if (zoomProgress > 0.001) {
+        // Interpolate between initial target and zoom target
+        const x = this[$initialTarget].x +
+          (this[$zoomTargetValue].x - this[$initialTarget].x) * zoomProgress;
+        const y = this[$initialTarget].y +
+          (this[$zoomTargetValue].y - this[$initialTarget].y) * zoomProgress;
+        const z = this[$initialTarget].z +
+          (this[$zoomTargetValue].z - this[$initialTarget].z) * zoomProgress;
+
+        console.log('Setting target Y:', y.toFixed(3));
+
+        // Update the scene target without triggering the property change
+        if (!this[$renderer].arRenderer.isPresenting) {
+          this[$scene].setTarget(x, y, z);
+        }
+      }
     }
 
     [$tick](time: number, delta: number) {
@@ -908,6 +996,7 @@ export const ControlsMixin = <T extends Constructor<ModelViewerElementBase>>(
     };
 
     [$onChange] = () => {
+      this[$updateDynamicTarget]();
       this[$updateAria]();
       this[$needsRender]();
       const source = this[$controls].changeSource;
