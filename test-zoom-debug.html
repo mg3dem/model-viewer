@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zoom Target Debug</title>
+    <style>
+      body {
+        margin: 20px;
+        font-family: monospace;
+      }
+      model-viewer {
+        width: 800px;
+        height: 600px;
+        background-color: #f0f0f0;
+        display: block;
+        margin: 20px 0;
+      }
+      .debug {
+        background: #000;
+        color: #0f0;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 12px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Zoom Target Debug</h1>
+
+    <div>
+      <strong>Attributes:</strong><br />
+      camera-target="0m 0.8m 0m"<br />
+      zoom-target="0m 1.55m 0m"<br />
+    </div>
+
+    <model-viewer
+      id="viewer"
+      src="https://models.readyplayer.me/690e046f132e61458cfded04.glb?textureAtlas=none&textureFormat=webp&lod=0&textureQuality=medium&responseType=glb"
+      camera-controls
+      camera-target="0m 0.8m 0m"
+      zoom-target="0m 1.65m 0m"
+      camera-orbit="0deg 75deg 105%"
+      min-camera-orbit="auto 75deg auto"
+      max-camera-orbit="auto 75deg auto"
+      alt="Avatar"
+    >
+    </model-viewer>
+
+    <div class="debug" id="debug">
+      <div>Waiting for logs...</div>
+    </div>
+
+    <script
+      type="module"
+      src="./packages/model-viewer/dist/model-viewer.js"
+    ></script>
+
+    <script>
+      const viewer = document.getElementById("viewer");
+      const debugDiv = document.getElementById("debug");
+
+      function log(msg) {
+        const line = document.createElement("div");
+        line.textContent = new Date().toLocaleTimeString() + " - " + msg;
+        debugDiv.insertBefore(line, debugDiv.firstChild);
+      }
+
+      // Hook into console.log to capture our debug messages
+      const originalLog = console.log;
+      console.log = function (...args) {
+        if (args[0] && typeof args[0] === "string") {
+          if (
+            args[0].includes("target") ||
+            args[0].includes("Zoom") ||
+            args[0].includes("radius")
+          ) {
+            log(args.join(" "));
+          }
+        }
+        originalLog.apply(console, args);
+      };
+
+      viewer.addEventListener("load", () => {
+        log("Model loaded");
+        log("cameraTarget attribute: " + viewer.getAttribute("camera-target"));
+        log("zoomTarget attribute: " + viewer.getAttribute("zoom-target"));
+        log("cameraTarget property: " + viewer.cameraTarget);
+        log("zoomTarget property: " + viewer.zoomTarget);
+      });
+
+      viewer.addEventListener("camera-change", () => {
+        const orbit = viewer.getCameraOrbit();
+        const target = viewer.getCameraTarget();
+        log(
+          `Radius: ${orbit.radius.toFixed(3)}, Target Y: ${target.y.toFixed(3)}`,
+        );
+      });
+    </script>
+  </body>
+</html>
